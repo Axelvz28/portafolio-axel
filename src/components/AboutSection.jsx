@@ -1,65 +1,66 @@
-import { Box, Typography, Container, Stack, Avatar } from '@mui/material';
-import ArchitectureIcon from '@mui/icons-material/Architecture';
-import ViewInArIcon from '@mui/icons-material/ViewInAr';
-import TerminalIcon from '@mui/icons-material/Terminal';
+import { Box, Typography, Container, Grid } from '@mui/material';
+import { DesignServices, ViewInAr, Code } from '@mui/icons-material';
+import edificio2Img from '../assets/edificio2.jpg'; 
 
-import edificio2 from '../assets/edificio2.jpg'; 
-
-export default function AboutSection() {
+function AboutSection() {
   return (
-    <Box sx={{ backgroundColor: '#0B0F19', py: 10 }}>
+    <Box sx={{ backgroundColor: '#0B0F19', color: 'white', py: 10 }}>
       <Container maxWidth="lg">
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={6} alignItems="center">
+        <Grid container spacing={6} alignItems="center">
           
           
-          <Box sx={{ flex: 1, width: '100%' }}>
-             <Box 
-              component="img"
-              src={edificio2}
-              alt="Wireframe CAD"
+          <Grid item xs={12} md={6}>
+            <Box 
+              component="img" 
+              src={edificio2Img} 
+              alt="Plano de edificio" 
               sx={{ 
                 width: '100%', 
-                borderRadius: '16px',
-                border: '1px solid rgba(0, 191, 255, 0.2)',
-                boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.5)'
-              }}
+                borderRadius: 2, 
+                boxShadow: '0 10px 30px rgba(0,0,0,0.5)' 
+              }} 
             />
-          </Box>
+          </Grid>
 
-         
-          <Box sx={{ flex: 1 }}>
-            <Typography variant="h4" sx={{ fontWeight: 700, color: 'white', mb: 2 }}>
+          
+          <Grid item xs={12} md={6}>
+            <Typography variant="h3" sx={{ color: 'white', fontWeight: 'bold', mb: 3 }}>
               Sobre <span style={{ color: '#00BFFF' }}>mí</span>
             </Typography>
-            <Typography variant="body1" sx={{ color: '#A0A0A0', mb: 4, lineHeight: 1.8 }}>
+            
+            <Typography variant="body1" sx={{ color: '#94A3B8', mb: 5, lineHeight: 1.8, fontSize: '1.05rem' }}>
               Soy un proyectista CAD con experiencia en diseño arquitectónico y modelado 3D, actualmente en proceso de aprendizaje en programación, especialmente en React. Me apasiona transformar ideas en proyectos funcionales, estéticos y eficientes.
             </Typography>
 
            
-            <Stack direction="row" spacing={4}>
-              <Box sx={{ textAlign: 'center' }}>
-                <Avatar sx={{ bgcolor: 'rgba(0, 191, 255, 0.1)', color: '#00BFFF', mx: 'auto', mb: 1, width: 56, height: 56 }}>
-                  <ArchitectureIcon fontSize="large" />
-                </Avatar>
-                <Typography variant="body2" sx={{ color: 'white', fontWeight: 600 }}>Diseño<br/>CAD</Typography>
+            <Box sx={{ display: 'flex', gap: 6, justifyContent: 'flex-start' }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <DesignServices sx={{ fontSize: 40, color: '#00BFFF', mb: 1 }} />
+                <Typography variant="body2" sx={{ textAlign: 'center', color: '#E2E8F0', lineHeight: 1.2 }}>
+                  Diseño<br/>CAD
+                </Typography>
               </Box>
-              <Box sx={{ textAlign: 'center' }}>
-                <Avatar sx={{ bgcolor: 'rgba(0, 191, 255, 0.1)', color: '#00BFFF', mx: 'auto', mb: 1, width: 56, height: 56 }}>
-                  <ViewInArIcon fontSize="large" />
-                </Avatar>
-                <Typography variant="body2" sx={{ color: 'white', fontWeight: 600 }}>Modelado<br/>3D</Typography>
+              
+              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <ViewInAr sx={{ fontSize: 40, color: '#00BFFF', mb: 1 }} />
+                <Typography variant="body2" sx={{ textAlign: 'center', color: '#E2E8F0', lineHeight: 1.2 }}>
+                  Modelado<br/>3D
+                </Typography>
               </Box>
-              <Box sx={{ textAlign: 'center' }}>
-                <Avatar sx={{ bgcolor: 'rgba(0, 191, 255, 0.1)', color: '#00BFFF', mx: 'auto', mb: 1, width: 56, height: 56 }}>
-                  <TerminalIcon fontSize="large" />
-                </Avatar>
-                <Typography variant="body2" sx={{ color: 'white', fontWeight: 600 }}>Desarrollo<br/>Web</Typography>
+              
+              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Code sx={{ fontSize: 40, color: '#00BFFF', mb: 1 }} />
+                <Typography variant="body2" sx={{ textAlign: 'center', color: '#E2E8F0', lineHeight: 1.2 }}>
+                  Desarrollo<br/>Web
+                </Typography>
               </Box>
-            </Stack>
-          </Box>
+            </Box>
+          </Grid>
 
-        </Stack>
+        </Grid>
       </Container>
     </Box>
   );
 }
+
+export default AboutSection;
