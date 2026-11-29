@@ -1,4 +1,4 @@
-import { Box, Typography, Container, Grid } from '@mui/material';
+import { Box, Typography, Container } from '@mui/material';
 import { DesignServices, ViewInAr, Code } from '@mui/icons-material';
 import edificio2Img from '../assets/edificio2.jpg'; 
 
@@ -6,10 +6,19 @@ function AboutSection() {
   return (
     <Box sx={{ backgroundColor: '#0B0F19', color: 'white', py: 10 }}>
       <Container maxWidth="lg">
-        <Grid container spacing={6} alignItems="center">
+        
+        
+        <Box 
+          sx={{ 
+            display: 'flex', 
+            flexDirection: { xs: 'column', md: 'row' }, // En celular se apila, en compu se pone lado a lado
+            alignItems: 'center', 
+            gap: 6 
+          }}
+        >
           
           
-          <Grid item xs={12} md={6}>
+          <Box sx={{ flex: 1, width: '100%' }}>
             <Box 
               component="img" 
               src={edificio2Img} 
@@ -20,10 +29,10 @@ function AboutSection() {
                 boxShadow: '0 10px 30px rgba(0,0,0,0.5)' 
               }} 
             />
-          </Grid>
+          </Box>
 
           
-          <Grid item xs={12} md={6}>
+          <Box sx={{ flex: 1, width: '100%', textAlign: 'left' }}>
             <Typography variant="h3" sx={{ color: 'white', fontWeight: 'bold', mb: 3 }}>
               Sobre <span style={{ color: '#00BFFF' }}>mí</span>
             </Typography>
@@ -32,8 +41,8 @@ function AboutSection() {
               Soy un proyectista CAD con experiencia en diseño arquitectónico y modelado 3D, actualmente en proceso de aprendizaje en programación, especialmente en React. Me apasiona transformar ideas en proyectos funcionales, estéticos y eficientes.
             </Typography>
 
-           
-            <Box sx={{ display: 'flex', gap: 6, justifyContent: 'flex-start' }}>
+            
+            <Box sx={{ display: 'flex', gap: 5, justifyContent: 'flex-start' }}>
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <DesignServices sx={{ fontSize: 40, color: '#00BFFF', mb: 1 }} />
                 <Typography variant="body2" sx={{ textAlign: 'center', color: '#E2E8F0', lineHeight: 1.2 }}>
@@ -55,9 +64,9 @@ function AboutSection() {
                 </Typography>
               </Box>
             </Box>
-          </Grid>
+          </Box>
 
-        </Grid>
+        </Box>
       </Container>
     </Box>
   );
