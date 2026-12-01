@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import SobreMi from './pages/SobreMi';
 import Proyectos from './pages/Proyectos';
@@ -9,10 +10,7 @@ import Contacto from './pages/Contacto';
 function App() {
   return (
     <BrowserRouter>
-      
-      <Navbar /> 
-      
-      
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/sobre-mi" element={<SobreMi />} />
@@ -20,6 +18,7 @@ function App() {
         <Route path="/habilidades" element={<Habilidades />} />
         <Route path="/contacto" element={<Contacto />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }

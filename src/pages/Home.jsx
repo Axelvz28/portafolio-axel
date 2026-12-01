@@ -4,7 +4,6 @@ import AboutSection from '../components/AboutSection';
 import ProjectsSection from '../components/ProjectsSection';
 import SkillsSection from '../components/SkillsSection';
 import ContactCTA from '../components/ContactCTA'; 
-import Footer from '../components/Footer';
 
 function Home() {
   return (
@@ -14,7 +13,6 @@ function Home() {
       <ProjectsSection />
       <SkillsSection />
       <ContactCTA /> 
-      <Footer />
     </Box>
   );
 }
