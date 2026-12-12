@@ -11,7 +11,7 @@ function AboutSection() {
         <Box 
           sx={{ 
             display: 'flex', 
-            flexDirection: { xs: 'column', md: 'row' }, // En celular se apila, en compu se pone lado a lado
+            flexDirection: { xs: 'column', md: 'row' }, 
             alignItems: 'center', 
             gap: 6 
           }}
